@@ -1,0 +1,429 @@
+/* ============================================
+   WEATHER API - BEAUTIFUL CSS DESIGN
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ============================================
+   CONTAINER & MAIN LAYOUT
+   ============================================ */
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 50px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+
+.header {
+    text-align: center;
+    margin-bottom: 31px;
+}
+
+.header h1 {
+    color: #667eea;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.header h1 i {
+    font-size: 42px;
+}
+
+.header p {
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ============================================
+   SEARCH BOX
+   ============================================ */
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+#cityInput {
+    flex: 1;
+    padding: 16px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.3s ease;
+    resize: none;
+    color: #333;
+}
+
+#cityInput:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+#cityInput::placeholder {
+    color: #999;
+}
+
+/* ============================================
+   SEARCH BUTTON
+   ============================================ */
+
+.search-button {
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.search-button:active {
+    transform: translateY(-1px);
+}
+
+.search-button:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   WEATHER DISPLAY
+   ============================================ */
+
+.weather-display {
+    min-height: 200px;
+}
+
+#weather {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 30px;
+    border-radius: 20px;
+    color: #333;
+    font-size: 15px;
+    line-height: 1.8;
+    animation: fadeIn 0.5s ease-in;
+    overflow-y: auto;
+    max-height: 500px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#weather::-webkit-scrollbar {
+    width: 8px;
+}
+
+#weather::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+
+#weather::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+#weather::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#weather h3 {
+    color: #667eea;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 0px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid rgba(102, 126, 234, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#weather h3:first-child {
+    margin-top: 0;
+}
+
+/* Weather data display formatting */
+#weather {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#weather br {
+    margin: 8px 0;
+}
+
+/* Temperature styling */
+#weather {
+    line-height: 2;
+    letter-spacing: 0.5px;
+}
+
+#weather strong {
+    color: #764ba2;
+    font-weight: 600;
+}
+
+#weather br {
+    display: block;
+    height: 8px;
+    content: "";
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+
+.loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.loading.active {
+    display: block;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ============================================
+   ERROR STATE
+   ============================================ */
+
+.error {
+    display: none;
+    padding: 15px;
+    background-color: #ffebee;
+    color: #c62828;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 4px solid #c62828;
+    animation: shake 0.4s ease-in-out;
+}
+
+.error.active {
+    display: block;
+}
+
+@keyframes shake {
+    0%, 100% { 
+        transform: translateX(0); 
+    }
+    25% { 
+        transform: translateX(-5px); 
+    }
+    75% { 
+        transform: translateX(5px); 
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .header h1 i {
+        font-size: 32px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #weather {
+        padding: 20px;
+        font-size: 14px;
+    }
+}
+
+/* ============================================
+   DARK MODE SUPPORT
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .container {
+        background: rgba(30, 30, 30, 0.95);
+        color: #f0f0f0;
+    }
+
+    .header h1 {
+        color: #667eea;
+    }
+
+    .header p {
+        color: #aaa;
+    }
+
+    #cityInput {
+        background: #2a2a2a;
+        color: #fff;
+        border-color: #444;
+    }
+
+    #cityInput:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+    }
+
+    #weather {
+        background: #2a2a2a;
+        color: #e0e0e0;
+    }
+
+    #weather h3 {
+        color: #667eea;
+        border-bottom-color: rgba(102, 126, 234, 0.5);
+        
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY IMPROVEMENTS
+   ============================================ */
+
+#cityInput:focus-visible {
+    outline: none;
+}
+
+.search-button:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   ADDITIONAL INTERACTIVE EFFECTS
+   ============================================ */
+
+.container {
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-2px);
+}
+
+#cityInput,
+.search-button {
+    position: relative;
+}
+
+#cityInput::after,
+.search-button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #667eea, transparent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+#cityInput:focus::after {
+    transform: scaleX(1);
+}
